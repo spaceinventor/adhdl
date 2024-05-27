@@ -42,7 +42,8 @@ set fpga_family_list { \
         { zynq          4 } \
         { versalprime   5 } \
         { versalaicore  6 } \
-        { versalpremium 7 }}
+        { versalpremium 7 } \
+        { azynq         8 }}
 
 set speed_grade_list { \
         { Unknown 0  } \
@@ -51,6 +52,7 @@ set speed_grade_list { \
         { -1H     12 } \
         { -1HV    13 } \
         { -1LV    14 } \
+        { -1Q     15 } \
         { -2      20 } \
         { -2L     21 } \
         { -2LV    22 } \
@@ -116,6 +118,7 @@ proc adi_device_spec {cellpath param} {
       FPGA_TECHNOLOGY {
           switch  -regexp -- $part {
              ^xc7          {set series_name 7series}
+             ^xa7          {set series_name 7series}
              ^xczu         {set series_name ultrascale+}
              ^xcvu.?.p     {set series_name ultrascale+}
              ^x.zu..?p     {set series_name ultrascale+}
